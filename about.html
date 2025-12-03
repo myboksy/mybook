@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="icon" href="./assets/img/spartan-helmet.svg">
+<title>Spartan Warrior Training - Our Legacy</title>
+<meta name="description" content="Learn about the ancient Spartan traditions and our mission to preserve them.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;800&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css" />
+<style>
+  :root {
+    --spartan-red: #8B0000;
+    --spartan-bronze: #CD7F32;
+    --spartan-gold: #D4AF37;
+    --spartan-sand: #F5DEB3;
+    --spartan-dark: #2F2F2F;
+  }
+  
+  body {
+    font-family: 'Roboto', sans-serif;
+    background-color: #1a1a1a;
+    color: var(--spartan-sand);
+    margin: 0;
+    padding: 0;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%231a1a1a"/><path d="M0,0 L100,100 M100,0 L0,100" stroke="%232F2F2F" stroke-width="1"/></svg>');
+  }
+  
+  .nav {
+    background-color: rgba(0, 0, 0, 0.8);
+    border-bottom: 2px solid var(--spartan-bronze);
+    padding: 15px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+  }
+  
+  .nav-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  .logo {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    color: var(--spartan-gold);
+    font-family: 'Cinzel', serif;
+    font-weight: 800;
+    font-size: 1.5rem;
+  }
+  
+  .logo img {
+    height: 40px;
+    margin-right: 10px;
+  }
+  
+  .menu {
+    display: flex;
+    gap: 20px;
+  }
+  
+  .menu a {
+    color: var(--spartan-sand);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s;
+  }
+  
+  .menu a:hover {
+    color: var(--spartan-gold);
+  }
+  
+  .right {
+    display: flex;
+    gap: 10px;
+  }
+  
+  .btn {
+    background-color: var(--spartan-red);
+    color: white;
+    padding: 8px 16px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s;
+    border: none;
+    cursor: pointer;
+  }
+  
+  .btn:hover {
+    background-color: #A52A2A;
+    transform: translateY(-2px);
+  }
+  
+  .btn.ghost {
+    background-color: transparent;
+    border: 1px solid var(--spartan-bronze);
+    color: var(--spartan-bronze);
+  }
+  
+  .btn.ghost:hover {
+    background-color: rgba(205, 127, 50, 0.1);
+  }
+  
+  .hero {
+    background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%231a1a1a"/><path d="M0,0 L100,100 M100,0 L0,100" stroke="%232F2F2F" stroke-width="1"/></svg>');
+    padding: 80px 0;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .hero::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200"><path d="M100,20 L180,60 L180,140 L100,180 L20,140 L20,60 Z" fill="none" stroke="%23CD7F32" stroke-width="2" opacity="0.1"/></svg>');
+    background-size: 200px 200px;
+    opacity: 0.3;
+  }
+  
+  .hero h1 {
+    font-family: 'Cinzel', serif;
+    font-size: 3rem;
+    color: var(--spartan-gold);
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+  }
+  
+  .hero p {
+    font-size: 1.2rem;
+    max-width: 600px;
+    margin: 0 auto 30px;
+    line-height: 1.6;
+  }
+  
+  .badge {
+    display: inline-block;
+    background-color: var(--spartan-red);
+    color: white;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    margin-bottom: 20px;
+    font-weight: 600;
+  }
+  
+  .kudos {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+  }
+  
+  .pill {
+    background-color: rgba(205, 127, 50, 0.2);
+    color: var(--spartan-bronze);
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    border: 1px solid var(--spartan-bronze);
+  }
+  
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+  
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+  }
+  
+  .section {
+    padding: 80px 0;
+  }
+  
+  .section h2 {
+    font-family: 'Cinzel', serif;
+    font-size: 2.5rem;
+    color: var(--spartan-gold);
+    text-align: center;
+    margin-bottom: 50px;
+    position: relative;
+  }
+  
+  .section h2::after {
+    content: "";
+    position: absolute;
+    bottom: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 3px;
+    background-color: var(--spartan-bronze);
+  }
+  
+  .showcase {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+  }
+  
+  .tile {
+    background-color: rgba(47, 47, 47, 0.7);
+    border-radius: 8px;
+    overflow: hidden;
+    position: relative;
+    height: 300px;
+    border: 1px solid var(--spartan-bronze);
+    transition: transform 0.3s;
+  }
+  
+  .tile:hover {
+    transform: translateY(-10px);
+  }
+  
+  .tile img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.7;
+    transition: opacity 0.3s;
+  }
+  
+  .tile:hover img {
+    opacity: 0.9;
+  }
+  
+  .cap {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background-color: rgba(0, 0, 0, 0.8);
+    color: var(--spartan-gold);
+    padding: 15px;
+    font-family: 'Cinzel', serif;
+    font-size: 1.2rem;
+    text-align: center;
+  }
+  
+  .card {
+    background-color: rgba(47, 47, 47, 0.7);
+    border-radius: 8px;
+    padding: 30px;
+    border: 1px solid var(--spartan-bronze);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+  }
+  
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  
+  .stat {
+    text-align: center;
+  }
+  
+  .stat .n {
+    font-family: 'Cinzel', serif;
+    font-size: 1.8rem;
+    color: var(--spartan-gold);
+    margin-bottom: 10px;
+  }
+  
+  .stat .t {
+    color: var(--spartan-sand);
+    font-size: 0.9rem;
+  }
+  
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  
+  label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--spartan-gold);
+    font-weight: 500;
+  }
+  
+  input, textarea {
+    width: 100%;
+    padding: 12px;
+    border-radius: 4px;
+    border: 1px solid var(--spartan-bronze);
+    background-color: rgba(47, 47, 47, 0.5);
+    color: var(--spartan-sand);
+    font-family: 'Roboto', sans-serif;
+    box-sizing: border-box;
+  }
+  
+  input:focus, textarea:focus {
+    outline: none;
+    border-color: var(--spartan-gold);
+  }
+  
+  .footer {
+    background-color: rgba(0, 0, 0, 0.8);
+    border-top: 2px solid var(--spartan-bronze);
+    padding: 30px 0;
+    text-align: center;
+  }
+  
+  @media (max-width: 768px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+    
+    .grid-2 {
+      grid-template-columns: 1fr;
+    }
+    
+    .form-row {
+      grid-template-columns: 1fr;
+    }
+    
+    .menu {
+      display: none;
+    }
+    
+    .hero h1 {
+      font-size: 2.2rem;
+    }
+  }
+</style>
+</head>
+<body>
+<nav class="nav">
+  <div class="container nav-inner">
+    <a class="logo" href="index.html" aria-label="Home">
+      <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M20 5L35 12.5V27.5L20 35L5 27.5V12.5L20 5Z" stroke="#D4AF37" stroke-width="2"/>
+        <path d="M20 12L27.5 15.5V24.5L20 28L12.5 24.5V15.5L20 12Z" stroke="#CD7F32" stroke-width="1.5"/>
+        <circle cx="20" cy="20" r="3" fill="#8B0000"/>
+      </svg>
+      <span>Spartan Training</span>
+    </a>
+    <div class="menu" data-nav-menu>
+      <a href="index.html">Home</a>
+      <a href="game.html">Training Grounds</a>
+      <a href="leaderboard.html">Warrior Rankings</a>
+      <a href="about.html" style='opacity:1;font-weight:800'>Our Legacy</a>
+      <a href="blog.html">Warrior Wisdom</a>
+      <a href="faq.html">FAQ</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+    </div>
+    <div class="right">
+      <a class="btn ghost" data-nav-toggle>Menu</a>
+      <a class="btn" href="game.html">Begin Training</a>
+    </div>
+  </div>
+</nav>
+
+<section class="legacy-hero">
+  <div class="container">
+    <div class="badge">Since 480 BC</div>
+    <h1>Our Spartan Legacy</h1>
+    <p>For centuries, the Spartan way has represented the pinnacle of warrior discipline, strength, and honor.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="grid">
+      <div>
+        <h2>The Agoge Tradition</h2>
+        <p>The Spartan training system, known as the Agoge, was designed to produce the finest warriors the world has ever known. From childhood to adulthood, Spartans were forged in fire and discipline.</p>
+        <p>Our modern training methods preserve the core principles of the ancient Agoge while adapting them for contemporary warriors seeking mental and physical excellence.</p>
+      </div>
+      <div class="card">
+        <h3>Core Principles</h3>
+        <ul style="line-height: 2;">
+          <li>🛡️ Discipline above all else</li>
+          <li>⚔️ Mastery through repetition</li>
+          <li>🏃 Endurance beyond limits</li>
+          <li>🎯 Precision in every action</li>
+          <li>🤝 Brotherhood and unity</li>
+        </ul>
+      </div>
+    </div>
+    
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-content">
+          <h4>480 BC - Thermopylae</h4>
+          <p>King Leonidas and 300 Spartans demonstrate ultimate sacrifice and tactical brilliance against overwhelming Persian forces.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-content">
+          <h4>371 BC - Leuctra</h4>
+          <p>Spartan military dominance challenged, leading to evolution of traditional tactics and strategies.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-content">
+          <h4>1920 AD - Modern Revival</h4>
+          <p>Scholars and warriors begin systematic study and preservation of Spartan training methods.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-content">
+          <h4>2025 AD - Digital Agoge</h4>
+          <p>Launch of Spartan Warrior Training platform, making ancient wisdom accessible worldwide.</p>
+        </div>
+      </div>
+    </div>
+    
+    <div class="values-grid">
+      <div class="value-card">
+        <div class="value-icon">💪</div>
+        <h3>Physical Mastery</h3>
+        <p>Develop strength, speed, and endurance through proven Spartan conditioning methods.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">🧠</div>
+        <h3>Mental Fortitude</h3>
+        <p>Cultivate the unbreakable will and strategic thinking of Spartan commanders.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">⚔️</div>
+        <h3>Combat Excellence</h3>
+        <p>Master ancient weapons and modern adaptations of Spartan fighting techniques.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+    <div>© 2025 Spartan Warrior Training. All rights reserved.</div>
+    <div style="display:flex;gap:12px;align-items:center">
+      <span class="badge">Strength • Honor • Discipline</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/main.js"></script>
+</body>
+</html>
